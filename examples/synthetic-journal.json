@@ -1,0 +1,31 @@
+{
+  "synthetic": true,
+  "notice": "Invented example data. No real mailbox, sender, or message is shown.",
+  "run_id": "synthetic-run-0001",
+  "started_at": "2026-01-15T09:30:00Z",
+  "mode": "approved_write",
+  "rule": "newsletter-older-than-90-days",
+  "cap": 25,
+  "matched": 42,
+  "protected_exclusions": 3,
+  "writes": [
+    {
+      "message_id": "synthetic-msg-0001",
+      "sender": "digest@example-newsletter.invalid",
+      "action": "add_label_and_archive",
+      "label": "cleanup/2026-q1",
+      "undo": "remove label cleanup/2026-q1 and move message back to inbox"
+    },
+    {
+      "message_id": "synthetic-msg-0002",
+      "sender": "offers@example-store.invalid",
+      "action": "add_label_and_archive",
+      "label": "cleanup/2026-q1",
+      "undo": "remove label cleanup/2026-q1 and move message back to inbox"
+    }
+  ],
+  "writes_made": 2,
+  "note_on_counts": "This example lists 2 writes for brevity. A real journal lists every write.",
+  "waiting_on_owner": "approve or decline the remaining proposed IDs",
+  "blocker": null
+}

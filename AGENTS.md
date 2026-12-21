@@ -27,3 +27,46 @@ sensitive values in a public test or denylist.
 ## Secrets
 
 Never write a secret into any file: code, config, docs, notes, prompts, submission notes, logs or commit messages. That covers API keys (RevenueCat and Stripe `sk_` keys included), Supabase service role keys and JWT secrets, access tokens (Codemagic, Vercel, GitHub, Expo), deploy keys, and the contents of `.p8` or `.pem` files. Write where the secret lives instead, for example "RevenueCat dashboard > API keys" or "Supabase secrets", and read it from an environment variable. The secret-scan check (`.github/workflows/secret-scan.yml`, rules in `.gitleaks.toml`) fails any pull request that adds one. If a real secret was ever committed, removing it is not enough: say so, so the key gets rotated.
+
+# AGENTS addendum: safe mailbox automation
+
+Add this section to the repository `AGENTS.md`. Do not replace the
+existing file. This addendum is a proposal for the maintainer to merge
+by hand, so local conventions in the current file stay intact.
+
+## Rules for agents working in this repository
+
+1. **Dry run first.** Any cleanup feature, script, or example starts
+   read-only and produces a proposal list before it writes anything.
+2. **Explicit IDs only.** Writes act on the exact message IDs in an
+   approved proposal. Never re-run a search at write time and act on
+   whatever it returns.
+3. **Caps are hard.** Respect the per-run write cap set before the run.
+   Stop at the cap and hand off. Never raise a cap mid-run.
+4. **Journal every write.** Record message ID, action, matching rule,
+   and undo step. If the journal cannot be written, do not write to the
+   mailbox.
+5. **Protected senders win.** No rule overrides the protected list.
+   Count and report exclusions.
+6. **Destructive steps are proposal-only.** Permanent deletion,
+   unsubscribes, and label removal are prepared for a human decision on
+   the exact list. Automation does not execute them alone.
+7. **Always hand off.** Finished, capped, blocked, or empty, every run
+   leaves a handoff in the shape in `docs/HANDOFFS.md`.
+8. **Synthetic examples only.** Public code, docs, tests, and journals
+   use invented senders on `.invalid` domains and invented message IDs.
+   Never commit a real sender list, subject line, journal, or mailbox
+   export.
+9. **Stop on rate limits.** A provider rate limit or quota error ends
+   the run. Report it verbatim in the handoff. Do not retry in a loop.
+10. **No fake fixes.** Do not mark a cleanup verified because a script
+    exited cleanly. Verify by reading back the journal and a sample of
+    the changed messages.
+
+## Before opening a pull request
+
+- [ ] New behavior has a dry-run mode and it is the default
+- [ ] Writes are capped and journaled with an undo step
+- [ ] Protected-sender exclusion is tested with synthetic data
+- [ ] No real mailbox data appears anywhere in the diff
+- [ ] Docs updated: `docs/SAFE-AUTOMATION.md` and `docs/HANDOFFS.md`
