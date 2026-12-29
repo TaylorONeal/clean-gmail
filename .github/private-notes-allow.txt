@@ -1,0 +1,3 @@
+# Files that look like working notes but are public on purpose. One path or glob per line.
+docs/HANDOFFS.md
+skills/subscription-tracker/references/lessons-learned.md
